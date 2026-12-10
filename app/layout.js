@@ -26,13 +26,50 @@ export const metadata = {
     index: true,
     follow: true,
   },
+  // Default share card (LinkedIn, WhatsApp, Slack...). Articles override it with their own image.
   openGraph: {
     type: 'website',
     locale: 'en_GB',
     siteName: 'GT Portugal',
+    title: 'GT Portugal: Responsible Development + Production',
+    description: 'For four decades, GT Portugal has manufactured outstanding garments for world-leading brands, combining creativity with reliable delivery capabilities.',
+    images: [{ url: '/images/og/default.jpg', width: 1200, height: 630, alt: 'GT Portugal: Responsible Development + Production' }],
   },
   twitter: {
     card: 'summary_large_image',
+    images: ['/images/og/default.jpg'],
+  }
+}
+
+/** Company data for search engines (schema.org), built from the same settings the footer uses. */
+function organizationJsonLd(settings) {
+  const sameAs = [settings.linkedinUrl].filter(Boolean)
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'Organization',
+        '@id': 'https://gtportugal.com/#organization',
+        name: 'GT Portugal',
+        legalName: 'GT Portugal - Promoção de Exportações, Lda.',
+        url: 'https://gtportugal.com',
+        logo: 'https://gtportugal.com/apple-icon.png',
+        image: 'https://gtportugal.com/images/og/default.jpg',
+        description: 'Garment manufacturer in Portugal producing for world-leading brands.',
+        email: settings.email,
+        telephone: settings.phone,
+        address: { '@type': 'PostalAddress', addressLocality: 'Matosinhos', addressRegion: 'Porto', addressCountry: 'PT' },
+        ...(sameAs.length ? { sameAs } : {}),
+      },
+      {
+        '@type': 'WebSite',
+        '@id': 'https://gtportugal.com/#website',
+        url: 'https://gtportugal.com',
+        name: 'GT Portugal',
+        publisher: { '@id': 'https://gtportugal.com/#organization' },
+        inLanguage: 'en',
+      },
+    ],
   }
 }
 
@@ -58,6 +95,10 @@ export default async function RootLayout({ children }) {
         <noscript>
           <link rel="stylesheet" href="https://use.typekit.net/pab0gun.css" />
         </noscript>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd(settings)).replace(/</g, '\\u003c') }}
+        />
       </head>
       <body>
         <Header links={settings.menuLinks} contactLabel={settings.contactButtonLabel} />

@@ -113,11 +113,15 @@
 .colLinks {
   display: flex;
   flex-direction: column;
-  gap: var(--space-3);
+  align-items: flex-start;   /* each link is only as wide as its text */
+  gap: 0;                    /* spacing comes from the links' own height (tap target) */
   padding-top: var(--space-4);
 }
 
 .link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 30px;          /* tap target ≥ 24px, same visual rhythm as before */
   font-family: var(--font-family-mono);
   font-size: var(--font-size-sm);
   color: var(--color-text-secondary);

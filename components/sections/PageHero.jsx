@@ -11,6 +11,7 @@
 import { useRef } from 'react'
 import { useGSAP } from '@gsap/react'
 import gsap from 'gsap'
+import { responsiveSrcSet } from '@/lib/responsiveImage'
 import styles from './PageHero.module.css'
 
 gsap.registerPlugin(useGSAP)
@@ -62,6 +63,8 @@ export default function PageHero({ headline = [], eyebrow, image, alt = '' }) {
       {image && (
         <img
           src={image}
+          srcSet={responsiveSrcSet(image)}
+          sizes="100vw"
           alt={alt}
           aria-hidden="true"
           className={styles.bgImage}

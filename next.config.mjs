@@ -17,6 +17,25 @@ const nextConfig = {
   images: {
     remotePatterns: [{ protocol: 'https', hostname: 'cdn.sanity.io', pathname: '/images/**' }],
   },
+  // Old gtportugal.com URLs (previous CMS) → their new equivalents, so external links and
+  // search-engine rankings keep working after the domain points to this site.
+  async redirects() {
+    const to = (source, destination) => ({ source, destination, permanent: true })
+    return [
+      to('/about-us', '/about'),
+      to('/about-us/our-process', '/about'),
+      to('/about-us/contact', '/contact'),
+      to('/about-us/privacy-policy', '/privacy-policy'),
+      to('/about-us/terms-of-service', '/terms-of-service'),
+      to('/about-us/fichaoperacao_norte2030_gt-portugal.pdf/@@download/file', '/docs/fichaoperacao_norte2030_gt-portugal.pdf'),
+      to('/contact-us', '/contact'),
+      to('/contact-form', '/contact'),
+      to('/footwear', '/textiles'),
+      to('/homeware', '/textiles'),
+      to('/login', '/'),
+      to('/search', '/'),
+    ]
+  },
   async headers() {
     if (process.env.NODE_ENV !== 'production') return []
     return [

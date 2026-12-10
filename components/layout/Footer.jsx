@@ -120,20 +120,30 @@ export default function Footer({ settings, categories, sustainabilityLinks }) {
 
         {/* ── Funding bar — single combined Norte 2030 + Portugal 2030 + EU ── */}
         <div className={styles.funding} data-footer-funding>
-          {/* Light mode: colour version */}
-          <img
-            src="/images/funding/funding-light.webp"
-            alt="Norte 2030: Programa Regional do Norte · Portugal 2030 · Cofinanciado pela União Europeia"
-            className={`${styles.fundingBar} ${styles.fundingBarLight}`}
-            loading="lazy"
-          />
-          {/* Dark mode: white on transparent version */}
-          <img
-            src="/images/funding/funding-dark.webp"
-            alt="Norte 2030: Programa Regional do Norte · Portugal 2030 · Cofinanciado pela União Europeia"
-            className={`${styles.fundingBar} ${styles.fundingBarDark}`}
-            loading="lazy"
-          />
+          {/* The whole bar opens the operation fact sheet (Ficha de Operação) required for EU co-funded projects */}
+          <a
+            href="/docs/fichaoperacao_norte2030_gt-portugal.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            className={styles.fundingLink}
+            aria-label="Norte 2030, Portugal 2030, co-funded by the European Union: open the operation fact sheet (PDF)"
+            title="Operation fact sheet (PDF)"
+          >
+            {/* Light mode: colour version */}
+            <img
+              src="/images/funding/funding-light.webp"
+              alt="Norte 2030: Programa Regional do Norte · Portugal 2030 · Cofinanciado pela União Europeia"
+              className={`${styles.fundingBar} ${styles.fundingBarLight}`}
+              loading="lazy"
+            />
+            {/* Dark mode: white on transparent version */}
+            <img
+              src="/images/funding/funding-dark.webp"
+              alt="Norte 2030: Programa Regional do Norte · Portugal 2030 · Cofinanciado pela União Europeia"
+              className={`${styles.fundingBar} ${styles.fundingBarDark}`}
+              loading="lazy"
+            />
+          </a>
         </div>
 
       </div>

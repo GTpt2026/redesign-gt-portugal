@@ -103,3 +103,10 @@ Decidir o Lote C (ver acima). Mais impacto provável em mobile: imagens responsi
 - 2026-11-19 — Atualização das fotos de 6 categorias (Activewear com escala real entre peças, Swimwear com 2 conjuntos, Outerwear, Soft Woven, Jersey, Dress), tudo em WebP e também no Sanity.
 - 2026-11-19 — Limpeza autorizada ("limpa o que não está a ser usado"): 200 imagens órfãs do Sanity (13 MB; nenhum documento as referenciava) e a pasta `ROOT/` do repositório (9 fotos antigas, incluindo calçado; 2,9 MB, recuperável do Git). Mantidos de propósito: `public/images/clients/*.svg` e `details/shirting-v2.webp` (caminhos construídos dinamicamente), `public/images/insights/og/*.jpg` (partilha, um por artigo), `public/images/sustainability/icons/*.png` e `funding/portugal2030.png` (originais de referência), `_downloads/` e `raw-video-sources/` (fora do Git, 27 MB; decisão do utilizador). Verificado: `next build` OK e 476 URLs de imagens do Sanity nas páginas publicadas respondem todas.
 - 2026-11-19 — Utilizador confirmou que Knitwear, Denim e Shirting **não** precisam de nova ronda de fotos: fotos das 9 categorias dadas como concluídas.
+
+## Pré-lançamento (2026-12-10)
+- Rodapé: a barra Norte 2030 · Portugal 2030 · Cofinanciado pela UE abre a Ficha de Operação (`public/docs/fichaoperacao_norte2030_gt-portugal.pdf`, mesmo nome do site antigo).
+- Redirects permanentes dos URLs antigos (`next.config.mjs`): /about-us(+/our-process, /contact, /privacy-policy, /terms-of-service, PDF @@download), /contact-us, /contact-form, /footwear, /homeware, /login, /search.
+- Canonical por página (`alternates.canonical: './'` em `app/layout.js`).
+- `noindex` e `robots.js` (Disallow) mantêm-se até ao dia do lançamento: removem-se no ÚLTIMO passo, depois de o domínio estar na Vercel e testado.
+- DNS: zona gtportugal.com na Cloudflare da GT (nameservers rocco/zainab). Lançamento: `@` A 76.76.21.21 e `www` CNAME cname.vercel-dns.com, ambos DNS only; rollback = `@` e `www` A 35.197.250.198 Proxied.

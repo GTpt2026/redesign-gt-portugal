@@ -139,11 +139,30 @@
   padding-block: var(--space-10);
 }
 
+.fundingLink {
+  display: inline-flex;
+  align-items: center;
+  /* Tap/click area a little larger than the logos themselves */
+  padding: 8px 12px;
+  border-radius: 4px;
+}
+
+.fundingLink:hover .fundingBar,
+.fundingLink:focus-visible .fundingBar {
+  opacity: 1;
+}
+
+.fundingLink:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
 .fundingBar {
   height: 52px;
   width: auto;
   object-fit: contain;
   opacity: 0.85;
+  transition: opacity 0.2s ease;
 }
 
 /* Light mode: show colour bar, hide white bar */

@@ -81,7 +81,7 @@ export default function CategoriesSection({ content = homeTextDefaults.clothing 
             </div>
 
             <div className={styles.info}>
-              <h3 className={styles.infoTitle}>{content.title}</h3>
+              <h2 className={styles.infoTitle}>{content.title}</h2>
               <p className={styles.description}>{content.description}</p>
               <ButtonAnimated
                 href={content.ctaHref}

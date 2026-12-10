@@ -20,7 +20,7 @@
   --color-text-primary:   var(--color-neutral-900);
   --color-text-secondary: var(--color-neutral-600);
   --color-text-inverse:   var(--color-neutral-0);
-  --color-text-muted:     var(--color-neutral-400);
+  --color-text-muted:     #6b685c;   /* ≥4.5:1 on all light backgrounds (was neutral-400, 2.4:1) */
   --color-bg-default:     var(--color-neutral-0);
   --color-bg-subtle:      var(--color-neutral-50);
   --color-bg-section:     var(--color-neutral-100);
@@ -113,7 +113,7 @@
   --color-text-primary:   #f0eeeb;
   --color-text-secondary: #a8a49c;
   --color-text-inverse:   #1c1c1c;
-  --color-text-muted:     #6b6760;
+  --color-text-muted:     #8f8b83;   /* ≥4.5:1 on the dark backgrounds */
   --color-bg-default:     #1c1c1c;
   --color-bg-subtle:      #242424;
   --color-bg-section:     #2c2c2c;

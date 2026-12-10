@@ -23,8 +23,8 @@ export const metadata = {
   // (also covers the *.vercel.app copy, which then points search engines to the real domain).
   alternates: { canonical: './' },
   robots: {
-    index: false,
-    follow: false,
+    index: true,
+    follow: true,
   },
   openGraph: {
     type: 'website',

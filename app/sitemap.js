@@ -1,6 +1,6 @@
 /**
  * sitemap.xml — public pages, the textile categories and the Insights articles.
- * The site is still noindex (see app/layout.js and app/robots.js); this is ready for launch.
+ * The site is public and indexable (launched 2026-12-10); see app/layout.js and app/robots.js.
  * Not listed on purpose: /typography and /homeware (internal pages).
  */
 import { getCategories } from '@/lib/content'

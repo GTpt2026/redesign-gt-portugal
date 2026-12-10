@@ -110,3 +110,10 @@ Decidir o Lote C (ver acima). Mais impacto provável em mobile: imagens responsi
 - Canonical por página (`alternates.canonical: './'` em `app/layout.js`).
 - `noindex` e `robots.js` (Disallow) mantêm-se até ao dia do lançamento: removem-se no ÚLTIMO passo, depois de o domínio estar na Vercel e testado.
 - DNS: zona gtportugal.com na Cloudflare da GT (nameservers rocco/zainab). Lançamento: `@` A 76.76.21.21 e `www` CNAME cname.vercel-dns.com, ambos DNS only; rollback = `@` e `www` A 35.197.250.198 Proxied.
+
+## LANÇAMENTO (2026-12-10)
+- Vercel (equipa GTPT, plano ainda Hobby): `gtportugal.com` em Production; `www.gtportugal.com` redireciona 308 para o domínio principal.
+- Cloudflare da GT: `@` e `www` são CNAME para `4cbcd375846597dd.vercel-dns-017.com` (DNS only). MX, SPF, autodiscover e Google verification intocados.
+- `noindex` removido (`app/layout.js`) e `robots.js` com `allow: '/'`.
+- ROLLBACK (≈5 min): no Cloudflare, `@` e `www` voltam a A 35.197.250.198 Proxied (site antigo).
+- Pendentes pós-lançamento: Vercel Pro, revisão jurídica da Privacy/Terms, DMARC/DKIM, submeter sitemap no Google Search Console, imagens responsivas dos heroes, marcas de terceiros nas fotos, textos da Dress.

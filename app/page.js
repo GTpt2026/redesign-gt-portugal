@@ -15,7 +15,8 @@ export const revalidate = 60
 
 export async function generateMetadata() {
   const { seo } = await getHomeContent()
-  return seoMetadata(seo, {}, { absolute: true })
+  // The home is served internally as /index, so the inherited './' would resolve to /index
+  return { ...seoMetadata(seo, {}, { absolute: true }), alternates: { canonical: '/' } }
 }
 
 export default async function HomePage() {

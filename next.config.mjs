@@ -34,6 +34,7 @@ const nextConfig = {
       to('/homeware', '/textiles'),
       to('/login', '/'),
       to('/search', '/'),
+      to('/index', '/'),
     ]
   },
   async headers() {

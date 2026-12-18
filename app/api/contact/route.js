@@ -1,9 +1,8 @@
 /**
  * Receives the website contact form.
  *
- * Stores each message in the PRIVATE Sanity dataset "inbox" (where the team
- * reads it in the Studio, "Mensagens de contacto") and, if configured, also
- * emails a notification. Needs server-side secrets, set in Vercel:
+ * Emails each message to CONTACT_NOTIFY_EMAIL (Resend) and, only if that is not configured or
+ * fails, stores it in the Sanity dataset "inbox" (Studio, "Mensagens de contacto"). Needs server-side secrets, set in Vercel:
  *
  *   SANITY_API_WRITE_TOKEN   Sanity token with Editor rights (never NEXT_PUBLIC_)
  *   SANITY_INBOX_DATASET     optional, default "inbox"
@@ -104,8 +103,21 @@ export async function POST(request) {
     return json({ error: 'not_configured', ...fallback }, 503)
   }
 
-  const results = await Promise.allSettled([storeInSanity(msg), notifyByEmail(msg)])
-  results.forEach((r) => r.status === 'rejected' && console.error('[contact]', r.reason?.message || r.reason))
-  const delivered = results.some((r) => r.status === 'fulfilled' && r.value === true)
+  // Email first: the message then lives only in the team's private mailbox.
+  // It is written to Sanity only as a fallback (email not configured or failed), because the
+  // "inbox" dataset is currently readable by anyone who knows its address.
+  let delivered = false
+  try {
+    delivered = (await notifyByEmail(msg)) === true
+  } catch (err) {
+    console.error('[contact] email failed:', err?.message || err)
+  }
+  if (!delivered) {
+    try {
+      delivered = (await storeInSanity(msg)) === true
+    } catch (err) {
+      console.error('[contact] sanity failed:', err?.message || err)
+    }
+  }
   return delivered ? json({ ok: true }) : json({ error: 'send_failed', ...fallback }, 502)
 }

@@ -2,6 +2,7 @@ import { Inter } from 'next/font/google'
 import Header from '@/components/layout/Header'
 import Footer from '@/components/layout/Footer'
 import FooterAnimations from '@/components/animations/FooterAnimations'
+import AttributionTracker from '@/components/AttributionTracker'
 import { getCategories, getSiteSettings, getSustainabilityLinks } from '@/lib/content'
 import './globals.css'
 
@@ -122,6 +123,7 @@ export default async function RootLayout({ children }) {
         <main style={{ paddingTop: 'var(--header-height)' }}>{children}</main>
         <Footer settings={settings} categories={footerCategories} sustainabilityLinks={sustainabilityLinks} />
         <FooterAnimations />
+        <AttributionTracker />
       </body>
     </html>
   )

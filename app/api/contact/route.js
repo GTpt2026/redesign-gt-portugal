@@ -15,7 +15,7 @@
  * pretends a message was sent.
  */
 import { createClient } from '@sanity/client'
-import { looksLikeBot, validateContact } from '@/lib/contact'
+import { looksLikeBot, sanitizeAttribution, validateContact } from '@/lib/contact'
 import { getSiteSettings } from '@/lib/content'
 import { projectId } from '@/lib/sanityClient'
 
@@ -61,7 +61,7 @@ async function notifyByEmail(msg) {
       to: [to],
       reply_to: msg.email,
       subject: `Novo contacto do site: ${msg.name}${msg.company ? ` (${msg.company})` : ''}`,
-      text: `Nome: ${msg.name}\nEmpresa: ${msg.company}\nEmail: ${msg.email}\nPágina: ${msg.pageUrl || '-'}\n\n${msg.message}\n`,
+      text: `Nome: ${msg.name}\nEmpresa: ${msg.company}\nEmail: ${msg.email}\nPágina: ${msg.pageUrl || '-'}\nOrigem: ${[msg.utmSource, msg.utmMedium, msg.utmCampaign].filter(Boolean).join(' / ') || '-'}\nReferrer: ${msg.referrer || '-'}\nPágina de entrada: ${msg.landingPage || '-'}\n\n${msg.message}\n`,
     }),
   })
   if (!res.ok) throw new Error(`Resend responded ${res.status}`)
@@ -93,7 +93,7 @@ export async function POST(request) {
   const referer = request.headers.get('referer') || ''
   let pageUrl = ''
   try { pageUrl = new URL(referer).pathname.slice(0, 200) } catch {}
-  const msg = { ...check.value, receivedAt: new Date().toISOString(), pageUrl }
+  const msg = { ...check.value, ...sanitizeAttribution(body.attribution), receivedAt: new Date().toISOString(), pageUrl }
 
   // Development only: lets the form be tested without any secrets
   if (process.env.NODE_ENV !== 'production' && process.env.CONTACT_DRY_RUN === '1') return json({ ok: true, dryRun: true })

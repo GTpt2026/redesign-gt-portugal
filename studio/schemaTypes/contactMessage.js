@@ -16,6 +16,13 @@ export const contactMessage = defineType({
     defineField({ name: 'message', title: 'Mensagem', type: 'text', rows: 8, readOnly }),
     defineField({ name: 'receivedAt', title: 'Recebida em', type: 'datetime', readOnly }),
     defineField({ name: 'pageUrl', title: 'Enviada a partir de', type: 'string', readOnly }),
+    defineField({ name: 'landingPage', title: 'Página de entrada', type: 'string', readOnly, description: 'A primeira página que a pessoa viu nesta visita.' }),
+    defineField({ name: 'referrer', title: 'Site de origem', type: 'string', readOnly, description: 'De onde veio (por exemplo google.com, linkedin.com). Vazio = acesso direto.' }),
+    defineField({ name: 'utmSource', title: 'UTM source', type: 'string', readOnly }),
+    defineField({ name: 'utmMedium', title: 'UTM medium', type: 'string', readOnly }),
+    defineField({ name: 'utmCampaign', title: 'UTM campaign', type: 'string', readOnly }),
+    defineField({ name: 'utmTerm', title: 'UTM term', type: 'string', readOnly }),
+    defineField({ name: 'utmContent', title: 'UTM content', type: 'string', readOnly }),
   ],
   orderings: [{ title: 'Mais recentes primeiro', name: 'received', by: [{ field: 'receivedAt', direction: 'desc' }] }],
   preview: {

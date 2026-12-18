@@ -5,6 +5,7 @@
  * Simplified form: Name, Email, Company, Message — single column, half-width on desktop.
  */
 import { useEffect, useRef, useState } from 'react'
+import { readAttribution } from '@/lib/attribution'
 import ButtonAnimated from '@/components/ui/ButtonAnimated'
 import styles from './ContactSection.module.css'
 
@@ -58,6 +59,7 @@ export default function ContactSection({ title = 'Get In Touch Now' }) {
           ...form,
           website: honeypot.current?.value || '',
           elapsedMs: Date.now() - shownAt.current,
+          attribution: readAttribution(),
         }),
       })
       const data = await res.json().catch(() => ({}))

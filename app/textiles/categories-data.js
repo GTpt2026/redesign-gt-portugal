@@ -243,7 +243,7 @@ export const categories = [
     detailImage: '/images/textiles/details/denim-v5.webp',
     title: 'Denim',
     tagline: 'A Timeless Fabric',
-    cardDescription: 'From jackets to dresses, from minimalistic looks to strong streetwear products full of embroideries, prints and washings, from high-definition jacquards to digital printed sweats.',
+    cardDescription: 'A durable cotton twill with a diagonal weave, from indigo dyeing and twill weaving to finishes like stone-washing and distressing, made with sustainable materials.',
     description: 'On the market since 1985, a durable cotton twill fabric with a diagonal weave, produced using sustainable materials and finishes shaped by decades of technological innovation.',
     gallery: [
       '/images/textiles/gallery/denim-1-v2.webp',

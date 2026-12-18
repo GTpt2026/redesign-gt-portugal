@@ -28,6 +28,11 @@
   white-space: pre; /* preserves spaces */
 }
 
+/* The letter is drawn from data-ch, so the HTML does not hold the text twice */
+.char::before {
+  content: attr(data-ch);
+}
+
 /* Optional icon beside text */
 .icon {
   display: inline-flex;

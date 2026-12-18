@@ -40,6 +40,7 @@ export default function StatsSection({ stats, dark = false }) {
       const prefix = el.dataset.statPrefix || ''
       const suffix = el.dataset.statSuffix || ''
       const proxy  = { val: 0 }
+      el.textContent = `${prefix}0${suffix}`   // start the count-up from 0 (the server HTML holds the real number)
 
       gsap.to(proxy, {
         val: end,
@@ -72,7 +73,7 @@ export default function StatsSection({ stats, dark = false }) {
               'data-stat-prefix': parsed.prefix,
               'data-stat-suffix': parsed.suffix,
             } : {}
-            const displayValue = parsed ? `${parsed.prefix}0${parsed.suffix}` : s.value
+            const displayValue = s.value   // real value in the HTML; the count-up restarts it from 0 on the client
 
             return (
               <Stat

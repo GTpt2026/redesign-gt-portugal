@@ -53,6 +53,7 @@ export default function ImpactRow({ id, index, total, title, body, practices = [
         const parsed = parseValue(el.dataset.rawValue)
         if (!parsed) return
         const proxy = { val: 0 }
+        el.textContent = `${parsed.prefix}0${parsed.suffix}`   // start from 0 (the server HTML holds the real number)
         gsap.to(proxy, {
           val: parsed.end,
           duration: 1.4,
@@ -149,7 +150,7 @@ export default function ImpactRow({ id, index, total, title, body, practices = [
                           data-impact-value={parsed ? true : undefined}
                           data-raw-value={f.value}
                         >
-                          {parsed ? `${parsed.prefix}0${parsed.suffix}` : f.value}
+                          {f.value}
                         </span>
                       </div>
                     )

@@ -8,7 +8,7 @@
  * spot on mount, same mechanic as the reference site's hover-triggered
  * kerning snap, just played once on load instead of on interaction.
  */
-import { useRef } from 'react'
+import { Fragment, useRef } from 'react'
 import { useGSAP } from '@gsap/react'
 import gsap from 'gsap'
 import { responsiveSrcSet } from '@/lib/responsiveImage'
@@ -77,11 +77,14 @@ export default function PageHero({ headline = [], eyebrow, image, alt = '' }) {
         <div className="container">
           {eyebrow && <span className={styles.eyebrow}>{eyebrow}</span>}
           <h1 className={styles.headline}>
-            {headline.map((line, i) =>
-              i < headline.length - 1
-                ? <span key={i} className={styles.line}>{splitChars(line, i)}</span>
-                : <span key={i} className={styles.accentLine}>{splitChars(line, i)}</span>
-            )}
+            {headline.map((line, i) => (
+              <Fragment key={i}>
+                {i > 0 ? ' ' : null}
+                {i < headline.length - 1
+                  ? <span className={styles.line}>{splitChars(line, i)}</span>
+                  : <span className={styles.accentLine}>{splitChars(line, i)}</span>}
+              </Fragment>
+            ))}
           </h1>
         </div>
       </div>

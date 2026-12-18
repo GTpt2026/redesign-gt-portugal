@@ -16,6 +16,7 @@ import { useRef } from 'react'
 import Link from 'next/link'
 import gsap from 'gsap'
 import styles from './ButtonAnimated.module.css'
+import { srOnly } from './srOnly'
 
 export default function ButtonAnimated({
   children,
@@ -50,17 +51,15 @@ export default function ButtonAnimated({
 
   const inner = (
     <>
-      <span className={styles.charRow}>
+      {/* The text exists once, as real text, for crawlers and screen readers */}
+      <span style={srOnly}>{text}</span>
+      <span className={styles.charRow} aria-hidden="true">
         {text.split('').map((ch, i) => (
           <span key={i} className={styles.charClip}>
-            {/* Default char — sits at top of clip (visible) */}
-            <span data-l="1" className={styles.char}>
-              {ch === ' ' ? ' ' : ch}
-            </span>
+            {/* Default char — sits at top of clip (visible). Drawn by CSS from data-ch */}
+            <span data-l="1" data-ch={ch} className={styles.char} />
             {/* Hover char — sits below clip (invisible until hover) */}
-            <span data-l="2" className={styles.char} aria-hidden="true">
-              {ch === ' ' ? ' ' : ch}
-            </span>
+            <span data-l="2" data-ch={ch} className={styles.char} />
           </span>
         ))}
       </span>

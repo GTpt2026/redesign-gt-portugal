@@ -14,6 +14,7 @@ import Link from 'next/link'
 import Image from 'next/image'
 import gsap from 'gsap'
 import { charsEnter, charsLeave } from '@/components/ui/animatedChars'
+import { srOnly } from '@/components/ui/srOnly'
 import buttonStyles from '@/components/ui/ButtonAnimated.module.css'
 import styles from './ArticlesSection.module.css'
 
@@ -97,13 +98,14 @@ export default function ArticleCard({ article, index }) {
         <h3 className={styles.title}>{article.title}</h3>
         <p className={styles.description}>{article.description}</p>
         <span ref={readMoreRef} className={styles.readMore}>
-          <span className={buttonStyles.charRow}>
-          {readMoreText.split('').map((ch, i) => (
-            <span key={i} className={buttonStyles.charClip}>
-              <span data-l="1" className={buttonStyles.char}>{ch === ' ' ? ' ' : ch}</span>
-              <span data-l="2" className={buttonStyles.char} aria-hidden="true">{ch === ' ' ? ' ' : ch}</span>
-            </span>
-          ))}
+          <span style={srOnly}>{readMoreText}</span>
+          <span className={buttonStyles.charRow} aria-hidden="true">
+            {readMoreText.split('').map((ch, i) => (
+              <span key={i} className={buttonStyles.charClip}>
+                <span data-l="1" data-ch={ch} className={buttonStyles.char} />
+                <span data-l="2" data-ch={ch} className={buttonStyles.char} />
+              </span>
+            ))}
           </span>
           <ArrowRight />
         </span>

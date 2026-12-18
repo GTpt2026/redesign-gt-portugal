@@ -6,7 +6,7 @@
  * colour in sync with scroll position while the section stays pinned,
  * then releases.
  */
-import { useRef } from 'react'
+import { Fragment, useRef } from 'react'
 import { useGSAP } from '@gsap/react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
@@ -48,9 +48,10 @@ export default function CategoriesIntro({ eyebrow = homeTextDefaults.intro.eyebr
         <p className={styles.eyebrow}>{eyebrow}</p>
         <p className={styles.text}>
           {words.map((word, i) => (
-            <span key={i} data-word className={styles.word}>
-              {word}{' '}
-            </span>
+            <Fragment key={i}>
+              <span data-word className={styles.word}>{word}</span>
+              {i < words.length - 1 ? ' ' : null}
+            </Fragment>
           ))}
         </p>
       </div>

@@ -4,6 +4,7 @@ import { useRef } from 'react'
 import Link from 'next/link'
 import styles from './ProductGrid.module.css'
 import { charsEnter, charsLeave } from '@/components/ui/animatedChars'
+import { srOnly } from '@/components/ui/srOnly'
 
 function Title({ text, href }) {
   const ref = useRef(null)
@@ -21,19 +22,22 @@ function Title({ text, href }) {
         onMouseEnter={() => charsEnter(ref.current)}
         onMouseLeave={() => charsLeave(ref.current)}
       >
-        {words.flatMap((word, wi) => {
-          const wordEl = (
-            <span key={`w-${wi}`} className={styles.word}>
-              {word.split('').map((ch, ci) => (
-                <span key={ci} className={styles.charClip}>
-                  <span data-l="1" className={styles.char}>{ch}</span>
-                  <span data-l="2" className={styles.char} aria-hidden="true">{ch}</span>
-                </span>
-              ))}
-            </span>
-          )
-          return wi < words.length - 1 ? [wordEl, ' '] : [wordEl]
-        })}
+        <span style={srOnly}>{text}</span>
+        <span aria-hidden="true">
+          {words.flatMap((word, wi) => {
+            const wordEl = (
+              <span key={`w-${wi}`} className={styles.word}>
+                {word.split('').map((ch, ci) => (
+                  <span key={ci} className={styles.charClip}>
+                    <span data-l="1" data-ch={ch} className={styles.char} />
+                    <span data-l="2" data-ch={ch} className={styles.char} />
+                  </span>
+                ))}
+              </span>
+            )
+            return wi < words.length - 1 ? [wordEl, ' '] : [wordEl]
+          })}
+        </span>
       </Link>
     </h3>
   )

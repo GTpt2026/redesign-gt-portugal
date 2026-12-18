@@ -42,7 +42,7 @@ export const metadata = {
 }
 
 /** Company data for search engines (schema.org), built from the same settings the footer uses. */
-function organizationJsonLd(settings) {
+function organizationJsonLd(settings, categories = []) {
   const sameAs = [settings.linkedinUrl].filter(Boolean)
   return {
     '@context': 'https://schema.org',
@@ -56,8 +56,25 @@ function organizationJsonLd(settings) {
         logo: 'https://gtportugal.com/apple-icon.png',
         image: 'https://gtportugal.com/images/og/default.jpg',
         description: 'Garment manufacturer in Portugal producing for world-leading brands.',
+        slogan: 'Responsible Development + Production',
         email: settings.email,
         telephone: settings.phone,
+        contactPoint: [{
+          '@type': 'ContactPoint',
+          contactType: 'customer service',
+          email: settings.email,
+          telephone: settings.phone,
+          availableLanguage: ['en', 'pt'],
+        }],
+        // Only what the site itself states: products, certifications and the export focus.
+        // (foundingDate / numberOfEmployees / more profiles go here once GT confirms the figures.)
+        knowsAbout: [
+          'Garment manufacturing',
+          'Responsible textile development and production',
+          'GOTS, BCI and OEKO-TEX certified products',
+          ...categories.map((c) => c.title),
+        ],
+        areaServed: 'Worldwide',
         address: { '@type': 'PostalAddress', addressLocality: 'Matosinhos', addressRegion: 'Porto', addressCountry: 'PT' },
         ...(sameAs.length ? { sameAs } : {}),
       },
@@ -97,7 +114,7 @@ export default async function RootLayout({ children }) {
         </noscript>
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd(settings)).replace(/</g, '\\u003c') }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd(settings, categories)).replace(/</g, '\\u003c') }}
         />
       </head>
       <body>

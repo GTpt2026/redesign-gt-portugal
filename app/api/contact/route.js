@@ -44,7 +44,9 @@ async function storeInSanity(msg) {
     token,
     useCdn: false,
   })
-  await client.create({ _type: 'contactMessage', handled: false, ...msg })
+  // The dot in the id is what keeps the message private: Sanity only shows documents with a
+  // "path" id (like drafts.*) to signed-in users, even in a public dataset. Do not remove it.
+  await client.create({ _id: `contact.${crypto.randomUUID()}`, _type: 'contactMessage', handled: false, ...msg })
   return true
 }
 

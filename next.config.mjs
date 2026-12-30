@@ -8,6 +8,9 @@ const mediaCache = [{ key: 'Cache-Control', value: 'public, max-age=604800, stal
 
 const securityHeaders = [
   { key: 'X-Content-Type-Options', value: 'nosniff' },
+  // Nobody may show the site inside a frame (clickjacking). Only this CSP directive: no script policy.
+  { key: 'Content-Security-Policy', value: "frame-ancestors 'none'" },
+  { key: 'X-Frame-Options', value: 'DENY' },
   { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
   { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=()' },
 ]

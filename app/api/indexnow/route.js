@@ -2,10 +2,13 @@
  * Sanity publish webhook -> IndexNow.
  *
  * Sanity calls this when content is published (projection: {_type, "slug": slug.current}).
- * No secret is needed: the request is never trusted for URLs. It only picks from the pages we
+ * When SANITY_WEBHOOK_SECRET is set (Vercel) and the same secret is configured on the Sanity
+ * webhook, unsigned calls are rejected. Without it the endpoint stays open, which is low risk
+ * because the request is never trusted for URLs. It only picks from the pages we
  * already publish, checks that a given slug really exists, and tells search engines about
  * public URLs on gtportugal.com.
  */
+import { isValidSignature, SIGNATURE_HEADER_NAME } from '@sanity/webhook'
 import { getCategories } from '@/lib/content'
 import { getAllInsights } from '@/lib/insights'
 import { submitToIndexNow } from '@/lib/indexnow'
@@ -33,8 +36,15 @@ export async function POST(request) {
   if (calls.length >= 20) return json({ ok: false, error: 'rate_limited' }, 429)
   calls.push(now)
 
+  const raw = await request.text().catch(() => '')
+  const secret = process.env.SANITY_WEBHOOK_SECRET
+  if (secret) {
+    const signature = request.headers.get(SIGNATURE_HEADER_NAME) || ''
+    const valid = await isValidSignature(raw, signature, secret).catch(() => false)
+    if (!valid) return json({ ok: false, error: 'invalid_signature' }, 401)
+  }
   let body = {}
-  try { body = await request.json() } catch {}
+  try { body = JSON.parse(raw) || {} } catch {}
   const type = typeof body._type === 'string' ? body._type : ''
   const slug = typeof body.slug === 'string' ? body.slug : ''
 
